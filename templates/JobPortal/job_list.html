@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Portal - Jobs List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f7f7f7;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .job-list {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .job-item {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        .job-item:last-child {
+            border-bottom: none;
+        }
+        .job-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .job-company {
+            font-size: 16px;
+            color: #555;
+        }
+        .no-jobs {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Jobs List</h1>
+
+    <div class="job-list">
+        {% if jobs %}
+            {% for job in jobs %}
+                <div class="job-item">
+                    <div class="job-title">{{ job.title }}</div>
+                    <div class="job-company">{{ job.company }}</div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-jobs">No jobs found.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>
